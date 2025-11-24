@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Автолавка 31</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="google-site-verification" content="UmjcoJcD3mkYvScJUJUvr4ulcrvYb0a127tbaUSV-9Q" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>Автолавка 31</h1>
+                </a>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">На сайт</a></li>
+                </ul>
+            </nav>
+            
+            <div id="auth-section">
+                <a href="auth.html" id="login-btn">Войти</a>
+                <span id="user-info" style="display: none;"></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="admin-header">
+                <h2>👨‍💼 Панель управления</h2>
+                <p>Добро пожаловать, <span id="admin-user-name"></span>!</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="users-count">0</span>
+                    <span class="stat-label">Пользователей</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="products-count">0</span>
+                    <span class="stat-label">Товаров</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="orders-count">0</span>
+                    <span class="stat-label">Заказов</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="revenue-count">0</span>
+                    <span class="stat-label">Выручка (руб)</span>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('users')">👥 Пользователи</button>
+                <button class="tab-btn" onclick="switchAdminTab('products')">📦 Товары</button>
+                <button class="tab-btn" onclick="switchAdminTab('orders')">📋 Заказы</button>
+            </div>
+
+            <div id="users-tab" class="admin-tab active">
+                <h3>Управление пользователями</h3>
+                <div class="users-list" id="users-list">
+                    <!-- Список пользователей -->
+                </div>
+            </div>
+
+            <div id="products-tab" class="admin-tab">
+                <h3>Управление товарами</h3>
+                <button class="btn-add" onclick="showProductForm()">
+                    ➕ Добавить товар
+                </button>
+                <div class="products-list" id="admin-products-list">
+                    <!-- Список товаров -->
+                </div>
+            </div>
+
+            <div id="orders-tab" class="admin-tab">
+                <h3>История заказов</h3>
+                <div class="orders-container" id="orders-list-admin">
+                    <!-- Список заказов -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для редактирования товара -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">Добавить товар</h3>
+            <form id="product-form">
+                <div class="form-group">
+                    <label for="product-name">Название товара</label>
+                    <input type="text" id="product-name" placeholder="Введите название товара" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-description">Описание</label>
+                    <textarea id="product-description" placeholder="Введите описание товара"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-price">Цена (руб)</label>
+                    <input type="number" id="product-price" placeholder="Введите цену" required min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-category">Категория</label>
+                    <select id="product-category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="autoparts">Автозапчасти</option>
+                        <option value="oils">Масла</option>
+                    </select>
+                </div>
+
+                <div id="autoparts-fields">
+                    <div class="form-group">
+                        <label for="product-brand">Марка авто</label>
+                        <input type="text" id="product-brand" placeholder="Например: Toyota">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-model">Модель авто</label>
+                        <input type="text" id="product-model" placeholder="Например: Camry">
+                    </div>
+                </div>
+
+                <div id="oils-fields">
+                    <div class="form-group">
+                        <label for="product-oil-type">Тип масла</label>
+                        <select id="product-oil-type">
+                            <option value="engine">Для ДВС</option>
+                            <option value="automatic">Для АКПП</option>
+                            <option value="manual">Для МКПП</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-image">Изображение товара</label>
+                    <input type="file" id="product-image" accept="image/*">
+                </div>
+
+                <button type="submit">💾 Сохранить товар</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
